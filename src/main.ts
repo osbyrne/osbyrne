@@ -11,35 +11,15 @@ const AppMessage = UiSchema.TaggedEnum({});
 
 type H = Html.Tags<Schema.Schema.Type<typeof AppMessage>>;
 
-const renderProjectParagraph = (h: H, project: Project) => {
-  const hasSeparateRepo = project.url !== project.repoUrl;
-
-  return sx(h.p, stylex.props(styles.paragraph)).children(
+const renderProjectParagraph = (h: H, project: Project) =>
+  sx(h.p, stylex.props(styles.paragraph)).children(
     sx(h.a, stylex.props(styles.projectName))
       .attr("href", project.url)
       .attr("target", "_blank")
       .attr("rel", "noopener noreferrer")
       .children(project.name),
-    `: ${project.description} `,
-    hasSeparateRepo ? "Available at " : "Source at ",
-    sx(h.a, stylex.props(styles.link))
-      .attr("href", project.url)
-      .attr("target", "_blank")
-      .attr("rel", "noopener noreferrer")
-      .children(project.displayUrl),
-    ...(hasSeparateRepo
-      ? [
-          " (source on ",
-          sx(h.a, stylex.props(styles.link))
-            .attr("href", project.repoUrl)
-            .attr("target", "_blank")
-            .attr("rel", "noopener noreferrer")
-            .children("GitHub"),
-          ").",
-        ]
-      : ["."]),
+    `: ${project.description}`,
   );
-};
 
 const App = Html.component({
   name: "OsbyrneSite",
@@ -53,7 +33,13 @@ const App = Html.component({
       sx(h.article, stylex.props(styles.article)).children(
         sx(h.h1, stylex.props(styles.heading)).children("Oscar Byrne"),
         sx(h.p, stylex.props(styles.paragraph)).children(
-          "I build native macOS utilities, Nix infrastructure, and local-first Rust software. You can find my work on ",
+          "I build native macOS utilities, Nix infrastructure, and local-first Rust software. You can find me on ",
+          sx(h.a, stylex.props(styles.link))
+            .attr("href", "https://x.com/osbyrneagain")
+            .attr("target", "_blank")
+            .attr("rel", "noopener noreferrer")
+            .children("Twitter"),
+          " and ",
           sx(h.a, stylex.props(styles.link))
             .attr("href", "https://github.com/osbyrne")
             .attr("target", "_blank")

@@ -22,7 +22,14 @@ export default Alchemy.Stack(
         notFoundHandling: "single-page-application",
       },
       memo: {
-        include: ["index.html", "package.json", "tsconfig.json", "vite.config.ts", "src/**"],
+        include: [
+          "index.html",
+          "package.json",
+          "tsconfig.json",
+          "vite.config.ts",
+          "public/**",
+          "src/**",
+        ],
         lockfile: true,
       },
       dev: {

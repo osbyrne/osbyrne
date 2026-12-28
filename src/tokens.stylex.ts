@@ -30,5 +30,5 @@ export const colors = stylex.defineVars({
 });
 
 export const fonts = stylex.defineVars({
-  serif: '"Computer Modern Serif", "CMU Serif", Georgia, serif',
+  serif: "serif",
 });
