@@ -1,5 +1,5 @@
 {
-  description = "osbyrne website (Bun + TypeScript + Effect + EffectUI)";
+  description = "osbyrne website (Bun + TypeScript + Effect + StyleX + Alchemy)";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -11,6 +11,7 @@
 
   outputs =
     {
+      self,
       nixpkgs,
       git-hooks,
       ...
@@ -28,40 +29,33 @@
           system:
           let
             pkgs = nixpkgs.legacyPackages.${system};
-            preCommit = git-hooks.lib.${system}.run {
-              src = ./.;
-              hooks = {
-                nixfmt.enable = true;
-                check-merge-conflicts.enable = true;
-                oxfmt = {
-                  enable = true;
-                  package = pkgs.oxfmt;
-                };
-                oxlint = {
-                  enable = true;
-                  package = pkgs.oxlint;
-                };
-              };
-            };
           in
           f {
-            inherit
-              system
-              pkgs
-              preCommit
-              ;
+            inherit system pkgs;
           }
         );
     in
     {
       checks = forAllSystems (
-        { preCommit, ... }: {
-          pre-commit-check = preCommit;
+        { system, pkgs }:
+        {
+          pre-commit-check = import ./git-hook.nix {
+            inherit pkgs git-hooks system;
+            src = self;
+            includeNodeModulesHooks = false;
+          };
         }
       );
 
       devShells = forAllSystems (
-        { pkgs, preCommit, ... }:
+        { system, pkgs }:
+        let
+          preCommit = import ./git-hook.nix {
+            inherit pkgs git-hooks system;
+            src = self;
+            includeNodeModulesHooks = true;
+          };
+        in
         {
           default = pkgs.mkShell {
             packages = [
