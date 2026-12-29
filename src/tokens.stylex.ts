@@ -11,10 +11,6 @@ export const colors = stylex.defineVars({
     default: "#181816",
     [DARK]: "#efeee9",
   },
-  textMuted: {
-    default: "#52514b",
-    [DARK]: "#a3a29a",
-  },
   link: {
     default: "#181816",
     [DARK]: "#efeee9",
@@ -26,6 +22,18 @@ export const colors = stylex.defineVars({
   linkUnderlineHover: {
     default: "#181816",
     [DARK]: "#efeee9",
+  },
+  previewBg: {
+    default: "#ffffff",
+    [DARK]: "#181816",
+  },
+  previewBorder: {
+    default: "rgba(24, 24, 22, 0.14)",
+    [DARK]: "rgba(239, 238, 233, 0.16)",
+  },
+  previewShadow: {
+    default: "0 12px 32px rgba(24, 24, 22, 0.14), 0 2px 6px rgba(24, 24, 22, 0.06)",
+    [DARK]: "0 14px 36px rgba(0, 0, 0, 0.55), 0 2px 8px rgba(0, 0, 0, 0.35)",
   },
 });
 
