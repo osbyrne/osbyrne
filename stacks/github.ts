@@ -26,15 +26,21 @@ export default Alchemy.Stack(
         {
           effect: "allow",
           permissionGroups: [
-            "Account Settings Write",
+            "Zone Read",
             "DNS Write",
             "Dynamic URL Redirects Write",
+            "Workers Routes Write",
+          ],
+          resources: { "com.cloudflare.api.account.zone.0cb5a43c6c2deaef9350d35778c30df4": "*" },
+        },
+        {
+          effect: "allow",
+          permissionGroups: [
+            "Account Settings Write",
             "Secrets Store Write",
             "Workers Observability Write",
-            "Workers Routes Write",
             "Workers Scripts Write",
             "Workers Tail Read",
-            "Zone Write",
           ],
           resources: {
             [`com.cloudflare.api.account.${accountId}`]: "*",

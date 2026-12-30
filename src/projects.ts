@@ -67,8 +67,8 @@ export const PROJECTS: ReadonlyArray<Project> = [
   {
     id: "nix-rs",
     name: "Nix-rs",
-    url: "https://github.com/osbyrne/nix-rs",
-    kind: "github",
+    url: "https://osbyrne.me/nix-rs",
+    kind: "website",
     description: "High-performance drop-in Rust rewrite of Nix built via Strangler Fig migration.",
   },
   {

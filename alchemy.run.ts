@@ -12,6 +12,13 @@ export default Alchemy.Stack(
     const stage = yield* Alchemy.Stage;
     const isProd = stage === "prod";
 
+    if (isProd) {
+      const { accountId } = yield* yield* Cloudflare.CloudflareEnvironment;
+      if (accountId !== "7512ee540130ed1366a5034ae53d3c58") {
+        return yield* Effect.die(new Error("Deploy osbyrne.me with the osbyrne Cloudflare profile"));
+      }
+    }
+
     const zone = isProd
       ? yield* Cloudflare.Zone.Zone("Zone", {
           name: "osbyrne.me",
@@ -20,13 +27,11 @@ export default Alchemy.Stack(
 
     const site = yield* Cloudflare.Website.StaticSite("Site", {
       name: isProd ? "osbyrne" : `osbyrne-${stage}`,
-      main: "./src/worker.ts",
       command: "bun run build",
       outdir: "dist",
-      workersDev: true,
+      workersDev: !isProd,
       ...(zone
         ? {
-            env: { NIX_RS: Cloudflare.Worker.lookup({ name: "nix-rs" }) },
             domain: {
               name: "osbyrne.me",
               zone,
