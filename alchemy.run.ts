@@ -43,17 +43,7 @@ export default Alchemy.Stack(
         htmlHandling: "auto-trailing-slash",
         notFoundHandling: "none",
       },
-      memo: {
-        include: [
-          "index.html",
-          "package.json",
-          "tsconfig.json",
-          "vite.config.ts",
-          "public/**",
-          "src/**",
-        ],
-        lockfile: true,
-      },
+      memo: false,
       dev: {
         command: "bun run dev",
         url: "http://127.0.0.1:5173",

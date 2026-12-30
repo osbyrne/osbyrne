@@ -43,7 +43,7 @@ export const PROJECTS: ReadonlyArray<Project> = [
   {
     id: "macclean",
     name: "Macclean",
-    url: "https://osbyrne.me/macclean",
+    url: "https://osbyrne.me/macclean/",
     kind: "website",
     previewImage: "/macclean/share.jpg",
     description: "Native macOS SwiftUI cleaner for stale dev build artifacts, Bun, Brew, and Nix.",
@@ -51,7 +51,7 @@ export const PROJECTS: ReadonlyArray<Project> = [
   {
     id: "macup",
     name: "Macup",
-    url: "https://osbyrne.me/macup",
+    url: "https://osbyrne.me/macup/",
     kind: "website",
     previewImage: "/macup/og-image.jpg",
     description: "Keep your Mac awake so coding agents can finish their work uninterrupted.",
@@ -59,7 +59,7 @@ export const PROJECTS: ReadonlyArray<Project> = [
   {
     id: "nixappstore",
     name: "Nix App Store",
-    url: "https://osbyrne.me/nixappstore",
+    url: "https://osbyrne.me/nixappstore/",
     kind: "website",
     previewImage: "/nixappstore/icon.png",
     description: "The native macOS App Store for Determinate Nix and nix-darwin.",
@@ -67,14 +67,14 @@ export const PROJECTS: ReadonlyArray<Project> = [
   {
     id: "nix-rs",
     name: "Nix-rs",
-    url: "https://osbyrne.me/nix-rs",
+    url: "https://osbyrne.me/nix-rs/",
     kind: "website",
     description: "High-performance drop-in Rust rewrite of Nix built via Strangler Fig migration.",
   },
   {
     id: "gotham",
     name: "Gotham",
-    url: "https://osbyrne.me/gotham",
+    url: "https://osbyrne.me/gotham/",
     kind: "website",
     previewImage: "/gotham/screenshots/today-light.png",
     description: "Local-first personal chief of staff.",
@@ -82,7 +82,7 @@ export const PROJECTS: ReadonlyArray<Project> = [
   {
     id: "ballpoint",
     name: "Ballpoint",
-    url: "https://osbyrne.me/ballpoint",
+    url: "https://osbyrne.me/ballpoint/",
     kind: "website",
     previewImage: "/ballpoint/icon.png",
     description:
