@@ -12,11 +12,26 @@ export default Alchemy.Stack(
     const stage = yield* Alchemy.Stage;
     const isProd = stage === "prod";
 
+    const zone = isProd
+      ? yield* Cloudflare.Zone.Zone("Zone", {
+          name: "osbyrne.me",
+        }).pipe(Alchemy.AdoptPolicy.adopt(true))
+      : undefined;
+
     const site = yield* Cloudflare.Website.StaticSite("Site", {
       name: isProd ? "osbyrne" : `osbyrne-${stage}`,
       command: "bun run build",
       outdir: "dist",
       workersDev: true,
+      ...(zone
+        ? {
+            domain: {
+              name: "osbyrne.me",
+              zone,
+              redirects: ["www.osbyrne.me"],
+            },
+          }
+        : {}),
       assets: {
         htmlHandling: "auto-trailing-slash",
         notFoundHandling: "single-page-application",
@@ -40,6 +55,7 @@ export default Alchemy.Stack(
 
     return {
       url: site.url,
+      ...(zone ? { nameServers: zone.nameServers } : {}),
     };
   }),
 );

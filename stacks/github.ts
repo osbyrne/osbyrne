@@ -27,11 +27,14 @@ export default Alchemy.Stack(
           effect: "allow",
           permissionGroups: [
             "Account Settings Write",
+            "DNS Write",
+            "Dynamic URL Redirects Write",
             "Secrets Store Write",
             "Workers Observability Write",
             "Workers Routes Write",
             "Workers Scripts Write",
             "Workers Tail Read",
+            "Zone Write",
           ],
           resources: {
             [`com.cloudflare.api.account.${accountId}`]: "*",
