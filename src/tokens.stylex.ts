@@ -11,6 +11,10 @@ export const colors = stylex.defineVars({
     default: "#181816",
     [DARK]: "#efeee9",
   },
+  textMuted: {
+    default: "#6b695f",
+    [DARK]: "#a4a39a",
+  },
   link: {
     default: "#181816",
     [DARK]: "#efeee9",
@@ -38,5 +42,6 @@ export const colors = stylex.defineVars({
 });
 
 export const fonts = stylex.defineVars({
-  serif: "serif",
+  // Site-wide text face.
+  text: '"Maple Mono Variable", "Maple Mono", ui-monospace, Menlo, Consolas, monospace',
 });

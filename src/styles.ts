@@ -3,6 +3,13 @@ import { colors, fonts } from "./tokens.stylex";
 
 const MOBILE = "@media (max-width: 600px)";
 
+// A project title is "icon, gap, name". These must match `icon` and `projectLink`.
+const ICON_SIZE = "0.76em";
+const ICON_GAP = "0.34em";
+
+// Where the text of a title begins, measured from the icon's left edge.
+const TITLE_TEXT_START = `calc(${ICON_SIZE} + ${ICON_GAP})`;
+
 export const styles = stylex.create({
   html: {
     colorScheme: "light dark",
@@ -14,7 +21,7 @@ export const styles = stylex.create({
     padding: 0,
     backgroundColor: colors.bg,
     color: colors.text,
-    fontFamily: fonts.serif,
+    fontFamily: fonts.text,
     fontSize: "19px",
     lineHeight: 1.7,
   },
@@ -22,7 +29,7 @@ export const styles = stylex.create({
     minHeight: "100dvh",
     backgroundColor: colors.bg,
     color: colors.text,
-    fontFamily: fonts.serif,
+    fontFamily: fonts.text,
   },
   article: {
     boxSizing: "border-box",
@@ -44,7 +51,7 @@ export const styles = stylex.create({
   heading: {
     margin: 0,
     marginBottom: "14px",
-    fontFamily: fonts.serif,
+    fontFamily: fonts.text,
     fontSize: {
       default: "34px",
       [MOBILE]: "28px",
@@ -61,23 +68,64 @@ export const styles = stylex.create({
     rowGap: "6px",
     margin: 0,
     marginBottom: "34px",
-    fontFamily: fonts.serif,
+    fontFamily: fonts.text,
     fontSize: {
       default: "18px",
       [MOBILE]: "17px",
     },
     lineHeight: 1.6,
   },
-  paragraph: {
-    margin: 0,
-    marginBottom: "22px",
-    fontFamily: fonts.serif,
+  projectList: {
+    // One grid for the whole table so the header row and every project share
+    // the same column edges: "Last commit" over the dates, "Project" over the
+    // titles and descriptions.
+    display: "grid",
+    gridTemplateColumns: "max-content minmax(0, 1fr)",
+    columnGap: {
+      default: "1.5em",
+      [MOBILE]: "1em",
+    },
+    alignItems: "baseline",
+    fontFamily: fonts.text,
     fontSize: {
       default: "19px",
       [MOBILE]: "18px",
     },
     lineHeight: 1.72,
     color: colors.text,
+  },
+  columnHeader: {
+    // Slightly smaller than the data so "Last commit" stays narrower than the
+    // yyyy-mm-dd dates and the date column keeps its width.
+    fontSize: "0.85em",
+    color: colors.textMuted,
+    paddingBottom: "6px",
+  },
+  project: {
+    margin: 0,
+    marginBottom: "22px",
+  },
+  projectDate: {
+    // yyyy-mm-dd: tabular figures keep every date the same width, and no-wrap
+    // keeps the hyphens from becoming line-break points on narrow screens.
+    fontVariantNumeric: "tabular-nums",
+    whiteSpace: "nowrap",
+    color: colors.textMuted,
+  },
+  projectName: {
+    display: "block",
+  },
+  projectDescription: {
+    display: "block",
+    // The description starts under the title's text, not its icon.
+    marginInlineStart: TITLE_TEXT_START,
+    textWrap: "pretty",
+  },
+  linkGroup: {
+    // "(Twitter, Instagram)" moves to the next line as a unit instead of
+    // stranding a lone link; narrower than that, it wraps on its own.
+    display: "inline-block",
+    maxWidth: "100%",
   },
   linkAnchor: {
     position: "relative",
@@ -90,13 +138,13 @@ export const styles = stylex.create({
     alignItems: "baseline",
     gap: "0.34em",
   },
-  projectName: {
+  projectLink: {
     fontWeight: 700,
     color: colors.link,
     textDecorationLine: "none",
     display: "inline-flex",
     alignItems: "baseline",
-    gap: "0.34em",
+    gap: ICON_GAP,
   },
   linkLabel: {
     textDecorationLine: "underline",
@@ -109,8 +157,8 @@ export const styles = stylex.create({
   },
   icon: {
     display: "inline-block",
-    width: "0.76em",
-    height: "0.76em",
+    width: ICON_SIZE,
+    height: ICON_SIZE,
     flexShrink: 0,
     transform: "translateY(0.08em)",
     color: colors.text,

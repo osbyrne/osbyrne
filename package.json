@@ -14,10 +14,12 @@
     "typecheck": "tsc --noEmit",
     "lint": "oxlint",
     "lint:fix": "oxlint --fix",
+    "projects:commits": "bun scripts/project-commits.ts",
     "format": "oxfmt",
     "format:check": "oxfmt --check"
   },
   "dependencies": {
+    "@fontsource-variable/maple-mono": "^6.0.2",
     "@stylexjs/stylex": "^0.19.2",
     "effect": "^4.2.1"
   },

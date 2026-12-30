@@ -5,6 +5,7 @@
     "": {
       "name": "osbyrne",
       "dependencies": {
+        "@fontsource-variable/maple-mono": "^6.0.2",
         "@stylexjs/stylex": "^0.19.2",
         "effect": "^4.2.1",
       },
@@ -121,6 +122,8 @@
     "@effect/sql-d1": ["@effect/sql-d1@4.2.2", "", { "dependencies": { "@cloudflare/workers-types": "^5.20261128.1" }, "peerDependencies": { "effect": "^4.2.2" } }, "sha512-nRo5pXxwL0GOIvKDbfX8v49ke2hLHSGP5UJESNXx87E4P0ykzSSzHu2n4fiUNJjgqEB7KubkKVfKgcMiL3GuOw=="],
 
     "@emnapi/runtime": ["@emnapi/runtime@1.11.3", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-Xz4Tpyki7XyrpbUK1jR1AhdAdaXyhhY4lZ3neLodmhpuWfy2PAQN5B46sAiU4liOXGLkHypn/qU+jvfWSCYYLA=="],
+
+    "@fontsource-variable/maple-mono": ["@fontsource-variable/maple-mono@6.0.2", "", {}, "sha512-+NUDNhFw6I3UPHwUkNaQaKKWwSfoJjrsEIvSmrzAlHPgVhtnJwsT1VfQthNQM/Gb5ShzIOFkvl1DZejlEIyRmg=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

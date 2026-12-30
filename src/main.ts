@@ -7,6 +7,15 @@ import { PROJECTS, SOCIAL_LINKS, type Project, type SiteLink } from "./projects"
 import { styles } from "./styles";
 import { sx } from "./sx";
 
+import "@fontsource-variable/maple-mono";
+
+// Most recently committed project first. `lastCommit` is an ISO timestamp, so
+// string order is chronological; equal timestamps keep the file order (the
+// sort is stable), and a project without a date sorts last.
+const SORTED_PROJECTS = [...PROJECTS].sort((a, b) =>
+  (b.lastCommit ?? "").localeCompare(a.lastCommit ?? ""),
+);
+
 const Placement = Schema.Literals(["above", "below"]);
 
 const AppModel = Schema.Struct({
@@ -63,7 +72,7 @@ const renderProjectParagraph = (h: H, model: AppModel, project: Project) => {
   const previewImage = project.previewImage;
   const isHovered = previewImage !== undefined && model.hoveredProjectId === project.id;
 
-  const projectLink = sx(h.a, stylex.props(styles.projectName))
+  const projectLink = sx(h.a, stylex.props(styles.projectLink))
     .attr("href", project.url)
     .attr("target", "_blank")
     .attr("rel", "noopener noreferrer")
@@ -103,19 +112,29 @@ const renderProjectParagraph = (h: H, model: AppModel, project: Project) => {
 
   const extraLinks = project.links;
 
-  return sx(h.p, stylex.props(styles.paragraph)).children(
-    linkNode,
-    `: ${project.description}`,
+  const name = sx(h.span, stylex.props(styles.projectName)).children(linkNode);
+
+  const description = sx(h.span, stylex.props(styles.projectDescription)).children(
+    project.description,
     ...(extraLinks && extraLinks.length > 0
       ? [
-          " (",
-          ...extraLinks.flatMap((link, index) =>
-            index === 0 ? [renderInlineLink(h, link)] : [", ", renderInlineLink(h, link)],
+          " ",
+          sx(h.span, stylex.props(styles.linkGroup)).children(
+            "(",
+            ...extraLinks.flatMap((link, index) =>
+              index === 0 ? [renderInlineLink(h, link)] : [", ", renderInlineLink(h, link)],
+            ),
+            ")",
           ),
-          ")",
         ]
       : []),
   );
+
+  const date = sx(h.span, stylex.props(styles.projectDate)).children(
+    project.lastCommit ? project.lastCommit.slice(0, 10) : undefined,
+  );
+  const row = sx(h.p, stylex.props(styles.project)).children(name, description);
+  return [date, row];
 };
 
 const App = Html.component({
@@ -143,7 +162,11 @@ const App = Html.component({
         sx(h.p, stylex.props(styles.socialList)).children(
           ...SOCIAL_LINKS.map((link) => renderInlineLink(h, link)),
         ),
-        ...PROJECTS.map((project) => renderProjectParagraph(h, model, project)),
+        sx(h.section, stylex.props(styles.projectList)).children(
+          sx(h.span, stylex.props(styles.columnHeader)).children("Last commit"),
+          sx(h.span, stylex.props(styles.columnHeader)).children("Project"),
+          ...SORTED_PROJECTS.flatMap((project) => renderProjectParagraph(h, model, project)),
+        ),
       ),
     ),
 });

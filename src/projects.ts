@@ -18,6 +18,11 @@ export const Project = Schema.Struct({
   description: Schema.String,
   previewImage: Schema.optional(Schema.String),
   links: Schema.optional(Schema.Array(SiteLink)),
+  // GitHub repo as "owner/name"; the source for `lastCommit`.
+  repo: Schema.optional(Schema.String),
+  // Latest commit on the repo's default branch, ISO 8601 in UTC. Displayed as
+  // yyyy-mm-dd and used to sort projects; refresh with `bun run projects:commits`.
+  lastCommit: Schema.optional(Schema.String),
 });
 export type Project = Schema.Schema.Type<typeof Project>;
 
@@ -47,6 +52,8 @@ export const PROJECTS: ReadonlyArray<Project> = [
     kind: "website",
     previewImage: "/macclean/share.jpg",
     description: "Native macOS SwiftUI cleaner for stale dev build artifacts, Bun, Brew, and Nix.",
+    repo: "osbyrne/macclean",
+    lastCommit: "2026-12-31T00:13:46Z",
   },
   {
     id: "macup",
@@ -55,6 +62,8 @@ export const PROJECTS: ReadonlyArray<Project> = [
     kind: "website",
     previewImage: "/macup/og-image.jpg",
     description: "Keep your Mac awake so coding agents can finish their work uninterrupted.",
+    repo: "osbyrne/MacUp",
+    lastCommit: "2026-12-31T00:13:41Z",
   },
   {
     id: "nixappstore",
@@ -63,6 +72,8 @@ export const PROJECTS: ReadonlyArray<Project> = [
     kind: "website",
     previewImage: "/nixappstore/icon.png",
     description: "The native macOS App Store for Determinate Nix and nix-darwin.",
+    repo: "osbyrne/nix-app-store",
+    lastCommit: "2026-12-31T00:13:47Z",
   },
   {
     id: "nix-rs",
@@ -70,6 +81,8 @@ export const PROJECTS: ReadonlyArray<Project> = [
     url: "https://osbyrne.me/nix-rs/",
     kind: "website",
     description: "High-performance drop-in Rust rewrite of Nix built via Strangler Fig migration.",
+    repo: "osbyrne/nix-rs",
+    lastCommit: "2026-12-31T00:13:47Z",
   },
   {
     id: "gotham",
@@ -78,6 +91,8 @@ export const PROJECTS: ReadonlyArray<Project> = [
     kind: "website",
     previewImage: "/gotham/screenshots/today-light.png",
     description: "Local-first personal chief of staff.",
+    repo: "osbyrne/gotham",
+    lastCommit: "2026-12-31T00:13:44Z",
   },
   {
     id: "ballpoint",
@@ -87,6 +102,8 @@ export const PROJECTS: ReadonlyArray<Project> = [
     previewImage: "/ballpoint/icon.png",
     description:
       "A minimal Rust and Rune shell for zero-authority WebAssembly framebuffer apps, content-addressed by Blake3.",
+    repo: "osbyrne/ballpoint",
+    lastCommit: "2026-12-30T21:35:03Z",
   },
   {
     id: "utxowear",
@@ -95,6 +112,8 @@ export const PROJECTS: ReadonlyArray<Project> = [
     kind: "website",
     previewImage: "https://utxowear.com/images/link-preview.png",
     description: "Clothing inspired by cryptography whitepapers.",
+    repo: "osbyrne/utxowear",
+    lastCommit: "2026-12-30T19:14:58Z",
     links: [
       {
         label: "Twitter",
@@ -107,5 +126,25 @@ export const PROJECTS: ReadonlyArray<Project> = [
         kind: "instagram",
       },
     ],
+  },
+  {
+    id: "pixelist",
+    name: "Pixelist",
+    url: "https://pixelist.osbyrne.workers.dev",
+    kind: "website",
+    description: "Browser-based image pixelizer with PNG and animated MP4 export.",
+    repo: "osbyrne/pixelist",
+    lastCommit: "2026-12-31T00:13:48Z",
+  },
+  {
+    id: "pixelpipes",
+    name: "Pixelpipes",
+    url: "https://pixelpipes.osbyrne.workers.dev",
+    kind: "website",
+    previewImage: "https://pixelpipes.osbyrne.workers.dev/og-image.png",
+    description:
+      "Browser-native batch and branching image editor driven by one shared effect tree.",
+    repo: "osbyrne/pixelpipes",
+    lastCommit: "2026-12-31T00:13:48Z",
   },
 ];
