@@ -26,6 +26,7 @@ export default Alchemy.Stack(
       workersDev: true,
       ...(zone
         ? {
+            env: { NIX_RS: Cloudflare.Worker.lookup({ name: "nix-rs" }) },
             domain: {
               name: "osbyrne.me",
               zone,

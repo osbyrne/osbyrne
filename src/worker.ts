@@ -4,6 +4,7 @@ interface Fetcher {
 
 interface Env {
   ASSETS: Fetcher;
+  NIX_RS?: Fetcher;
 }
 
 interface HTMLRewriterElement {
@@ -171,6 +172,9 @@ const proxyToUpstream = async (
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
+    if (env.NIX_RS && (url.pathname === "/nix-rs" || url.pathname.startsWith("/nix-rs/"))) {
+      return env.NIX_RS.fetch(request);
+    }
     const matched = matchMountedSlug(url.pathname);
 
     if (matched) {
