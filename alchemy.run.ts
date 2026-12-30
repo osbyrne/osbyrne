@@ -20,6 +20,7 @@ export default Alchemy.Stack(
 
     const site = yield* Cloudflare.Website.StaticSite("Site", {
       name: isProd ? "osbyrne" : `osbyrne-${stage}`,
+      main: "./src/worker.ts",
       command: "bun run build",
       outdir: "dist",
       workersDev: true,
@@ -34,7 +35,7 @@ export default Alchemy.Stack(
         : {}),
       assets: {
         htmlHandling: "auto-trailing-slash",
-        notFoundHandling: "single-page-application",
+        notFoundHandling: "none",
       },
       memo: {
         include: [
