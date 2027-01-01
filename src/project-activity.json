@@ -2,7 +2,8 @@
   "https://github.com/osbyrne/macclean": {
     "description": "Disk cleaner for JS and Rust devs",
     "latestCommit": {
-      "committedAt": "2026-12-31T14:21:51Z"
+      "committedAt": "2026-12-31T14:21:51Z",
+      "url": "https://github.com/osbyrne/macclean/commit/4eef1fd98f3ff470a868fb25ebfb714db32e0785"
     },
     "latestRelease": {
       "tag": "v0.14.0",
@@ -13,7 +14,8 @@
   "https://github.com/osbyrne/MacUp": {
     "description": "Keep your Mac awake to let agents work",
     "latestCommit": {
-      "committedAt": "2026-12-31T00:13:41Z"
+      "committedAt": "2026-12-31T00:13:41Z",
+      "url": "https://github.com/osbyrne/MacUp/commit/3e928d7164c60d2347681f7ea78877b9f08fd11a"
     },
     "latestRelease": {
       "tag": "v1.7.0",
@@ -24,7 +26,8 @@
   "https://github.com/osbyrne/nix-app-store": {
     "description": "The native macOS App Store for Determinate Nix and nix-darwin",
     "latestCommit": {
-      "committedAt": "2026-12-31T00:13:47Z"
+      "committedAt": "2026-12-31T00:13:47Z",
+      "url": "https://github.com/osbyrne/nix-app-store/commit/5a8e53f94fd6294014eb82fc894eda3c4499f97a"
     },
     "latestRelease": {
       "tag": "v0.14.0",
@@ -35,7 +38,8 @@
   "https://github.com/osbyrne/nix-rs": {
     "description": "High-performance drop-in Rust rewrite of Nix built via Strangler Fig migration with Forge",
     "latestCommit": {
-      "committedAt": "2026-12-31T00:13:47Z"
+      "committedAt": "2026-12-31T00:13:47Z",
+      "url": "https://github.com/osbyrne/nix-rs/commit/d45c0683a5a75c6e36eb5230e2acfc77769eba37"
     },
     "latestRelease": {
       "tag": "v0.1.15",
@@ -46,7 +50,8 @@
   "https://github.com/osbyrne/gotham": {
     "description": "Gotham: local-first personal chief of staff",
     "latestCommit": {
-      "committedAt": "2026-12-31T02:31:13Z"
+      "committedAt": "2026-12-31T02:31:13Z",
+      "url": "https://github.com/osbyrne/gotham/commit/8e9f8c7b76369c678e7ff3479db3173f29fa0031"
     },
     "latestRelease": {
       "tag": "v0.2.0",
@@ -57,7 +62,8 @@
   "https://github.com/osbyrne/ballpoint": {
     "description": "Minimal Rust + Rune browser for zero-authority WebAssembly framebuffer apps",
     "latestCommit": {
-      "committedAt": "2026-12-30T21:35:03Z"
+      "committedAt": "2026-12-30T21:35:03Z",
+      "url": "https://github.com/osbyrne/ballpoint/commit/8220b157d213d2ac7b5f85b6689cf94895374227"
     },
     "latestRelease": {
       "tag": "v0.1.0",
@@ -68,21 +74,24 @@
   "https://github.com/osbyrne/utxowear": {
     "description": null,
     "latestCommit": {
-      "committedAt": "2026-12-30T19:14:58Z"
+      "committedAt": "2026-12-30T19:14:58Z",
+      "url": "https://github.com/osbyrne/utxowear/commit/b0509f338564c0a7b969ef63c29ab5ff7179c91d"
     },
     "latestRelease": null
   },
   "https://github.com/osbyrne/pixelist": {
     "description": "Browser-based image pixelizer with PNG and animated MP4 export",
     "latestCommit": {
-      "committedAt": "2026-12-31T00:13:48Z"
+      "committedAt": "2026-12-31T00:13:48Z",
+      "url": "https://github.com/osbyrne/pixelist/commit/c8b9b5023183de44448bf99db23c4becdddcec82"
     },
     "latestRelease": null
   },
   "https://github.com/osbyrne/pixelpipes": {
     "description": null,
     "latestCommit": {
-      "committedAt": "2026-12-31T00:13:48Z"
+      "committedAt": "2026-12-31T00:13:48Z",
+      "url": "https://github.com/osbyrne/pixelpipes/commit/bc5b0d0f2a8f54d9cba8d05002bfc36b895396e7"
     },
     "latestRelease": null
   }

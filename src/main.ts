@@ -128,8 +128,15 @@ const renderProjectParagraph = (h: H, model: AppModel, project: Project) => {
       : []),
   );
 
+  const commit = project.latestCommit;
+  const commitDate = commit?.committedAt.slice(0, 10);
   const date = sx(h.span, stylex.props(styles.projectDate)).children(
-    project.latestCommit?.committedAt.slice(0, 10),
+    commit?.url
+      ? sx(h.a, stylex.props(styles.link, styles.linkLabel))
+          .attr("href", commit.url)
+          .attr("aria-label", `Latest commit for ${project.name} on ${commitDate}`)
+          .children(commitDate)
+      : commitDate,
   );
   const row = sx(h.p, stylex.props(styles.project)).children(name, description);
   return [date, row];

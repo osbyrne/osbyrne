@@ -9,7 +9,7 @@ const projects = PROJECT_DEFINITIONS.filter((project) => !publicOnly || !project
 const Repository = Schema.Struct({
   description: Schema.NullOr(Schema.String),
   defaultBranchRef: Schema.NullOr(
-    Schema.Struct({ target: Schema.Struct({ committedDate: Schema.String }) }),
+    Schema.Struct({ target: Schema.Struct({ committedDate: Schema.String, url: Schema.String }) }),
   ),
   latestRelease: Schema.NullOr(
     Schema.Struct({
@@ -25,7 +25,7 @@ const ActivitySnapshot = Schema.Record(Schema.String, ProjectActivity);
 const fields = checkDescriptions
   ? "description"
   : `description
-      defaultBranchRef { target { ... on Commit { committedDate } } }
+      defaultBranchRef { target { ... on Commit { committedDate url } } }
       latestRelease { tagName publishedAt url }`;
 
 const query = projects.map(({ githubUrl }, index) => {
@@ -96,7 +96,12 @@ if (checkDescriptions) {
       project.githubUrl,
       {
         description: repository.description,
-        latestCommit: commit ? { committedAt: commit.committedDate } : null,
+        latestCommit: commit
+          ? {
+              committedAt: commit.committedDate,
+              ...(project.privateRepository ? {} : { url: commit.url }),
+            }
+          : null,
         latestRelease: release?.publishedAt
           ? { tag: release.tagName, publishedAt: release.publishedAt, url: release.url }
           : null,

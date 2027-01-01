@@ -18,7 +18,10 @@ export const GitHubRepositoryUrl = Schema.TemplateLiteral([
 ]);
 export type GitHubRepositoryUrl = Schema.Schema.Type<typeof GitHubRepositoryUrl>;
 
-export const LatestCommit = Schema.Struct({ committedAt: Schema.String });
+export const LatestCommit = Schema.Struct({
+  committedAt: Schema.String,
+  url: Schema.optional(Schema.String),
+});
 export type LatestCommit = Schema.Schema.Type<typeof LatestCommit>;
 
 export const LatestRelease = Schema.Struct({
