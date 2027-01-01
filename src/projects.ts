@@ -29,6 +29,7 @@ export const LatestRelease = Schema.Struct({
 export type LatestRelease = Schema.Schema.Type<typeof LatestRelease>;
 
 export const ProjectActivity = Schema.Struct({
+  description: Schema.NullOr(Schema.String),
   latestCommit: Schema.NullOr(LatestCommit),
   latestRelease: Schema.NullOr(LatestRelease),
 });
@@ -39,7 +40,6 @@ const ProjectDefinition = Schema.Struct({
   name: Schema.String,
   url: Schema.String,
   kind: LinkKind,
-  description: Schema.NullOr(Schema.String),
   previewImage: Schema.optional(Schema.String),
   links: Schema.optional(Schema.Array(SiteLink)),
   githubUrl: GitHubRepositoryUrl,
@@ -74,7 +74,6 @@ export const PROJECT_DEFINITIONS: ReadonlyArray<ProjectDefinition> = [
     url: "https://osbyrne.me/macclean/",
     kind: "website",
     previewImage: "/macclean/share.jpg",
-    description: "Disk cleaner for JS and Rust devs",
     githubUrl: "https://github.com/osbyrne/macclean",
   },
   {
@@ -83,7 +82,6 @@ export const PROJECT_DEFINITIONS: ReadonlyArray<ProjectDefinition> = [
     url: "https://osbyrne.me/macup/",
     kind: "website",
     previewImage: "/macup/og-image.jpg",
-    description: "Keep your Mac awake to let agents work",
     githubUrl: "https://github.com/osbyrne/MacUp",
   },
   {
@@ -92,7 +90,6 @@ export const PROJECT_DEFINITIONS: ReadonlyArray<ProjectDefinition> = [
     url: "https://osbyrne.me/nixappstore/",
     kind: "website",
     previewImage: "/nixappstore/icon.png",
-    description: "The native macOS App Store for Determinate Nix and nix-darwin",
     githubUrl: "https://github.com/osbyrne/nix-app-store",
   },
   {
@@ -100,8 +97,6 @@ export const PROJECT_DEFINITIONS: ReadonlyArray<ProjectDefinition> = [
     name: "Nix-rs",
     url: "https://osbyrne.me/nix-rs/",
     kind: "website",
-    description:
-      "High-performance drop-in Rust rewrite of Nix built via Strangler Fig migration with Forge",
     githubUrl: "https://github.com/osbyrne/nix-rs",
   },
   {
@@ -110,7 +105,6 @@ export const PROJECT_DEFINITIONS: ReadonlyArray<ProjectDefinition> = [
     url: "https://osbyrne.me/gotham/",
     kind: "website",
     previewImage: "/gotham/screenshots/today-light.png",
-    description: "Gotham: local-first personal chief of staff",
     githubUrl: "https://github.com/osbyrne/gotham",
   },
   {
@@ -119,7 +113,6 @@ export const PROJECT_DEFINITIONS: ReadonlyArray<ProjectDefinition> = [
     url: "https://osbyrne.me/ballpoint/",
     kind: "website",
     previewImage: "/ballpoint/icon.png",
-    description: "Minimal Rust + Rune browser for zero-authority WebAssembly framebuffer apps",
     githubUrl: "https://github.com/osbyrne/ballpoint",
   },
   {
@@ -128,7 +121,6 @@ export const PROJECT_DEFINITIONS: ReadonlyArray<ProjectDefinition> = [
     url: "https://utxowear.com",
     kind: "website",
     previewImage: "https://utxowear.com/images/link-preview.png",
-    description: null,
     githubUrl: "https://github.com/osbyrne/utxowear",
     links: [
       {
@@ -148,7 +140,6 @@ export const PROJECT_DEFINITIONS: ReadonlyArray<ProjectDefinition> = [
     name: "Pixelist",
     url: "https://pixelist.osbyrne.workers.dev",
     kind: "website",
-    description: "Browser-based image pixelizer with PNG and animated MP4 export",
     githubUrl: "https://github.com/osbyrne/pixelist",
   },
   {
@@ -157,7 +148,6 @@ export const PROJECT_DEFINITIONS: ReadonlyArray<ProjectDefinition> = [
     url: "https://pixelpipes.osbyrne.workers.dev",
     kind: "website",
     previewImage: "https://pixelpipes.osbyrne.workers.dev/og-image.png",
-    description: null,
     githubUrl: "https://github.com/osbyrne/pixelpipes",
     privateRepository: true,
   },

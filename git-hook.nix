@@ -34,7 +34,7 @@ git-hooks.lib.${system}.run {
       enable = includeNodeModulesHooks;
       name = "Check project descriptions against GitHub";
       entry = "${pkgs.bun}/bin/bun run projects:check-descriptions";
-      files = "^(src/projects\\.ts|scripts/project-metadata\\.ts)$";
+      files = "^(src/projects\\.ts|src/project-activity\\.json|scripts/project-metadata\\.ts)$";
       pass_filenames = false;
     };
   };

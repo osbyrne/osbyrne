@@ -7,6 +7,7 @@ const publicOnly = process.argv.includes("--public-only");
 const projects = PROJECT_DEFINITIONS.filter((project) => !publicOnly || !project.privateRepository);
 
 const Repository = Schema.Struct({
+  description: Schema.NullOr(Schema.String),
   defaultBranchRef: Schema.NullOr(
     Schema.Struct({ target: Schema.Struct({ committedDate: Schema.String }) }),
   ),
@@ -23,7 +24,8 @@ const ActivitySnapshot = Schema.Record(Schema.String, ProjectActivity);
 
 const fields = checkDescriptions
   ? "description"
-  : `defaultBranchRef { target { ... on Commit { committedDate } } }
+  : `description
+      defaultBranchRef { target { ... on Commit { committedDate } } }
       latestRelease { tagName publishedAt url }`;
 
 const query = projects.map(({ githubUrl }, index) => {
@@ -41,6 +43,11 @@ if ((await gh.exited) !== 0) {
 }
 
 const response = JSON.parse(output) as { data: unknown };
+const snapshot = new URL("../src/project-activity.json", import.meta.url);
+const previous = Schema.decodeUnknownSync(ActivitySnapshot)(
+  JSON.parse(await readFile(snapshot, "utf8")),
+);
+
 if (checkDescriptions) {
   const descriptions = Schema.decodeUnknownSync(
     Schema.Record(
@@ -58,19 +65,15 @@ if (checkDescriptions) {
     if (!repository) {
       throw new Error(`GitHub returned no repository for ${project.githubUrl}.`);
     }
-    if (repository.description !== project.description) {
+    if (repository.description !== previous[project.githubUrl]?.description) {
       console.error(
-        `${project.githubUrl}: set description in src/projects.ts to ${JSON.stringify(repository.description)}`,
+        `${project.githubUrl}: run bun run projects:refresh to update the saved description`,
       );
       process.exitCode = 1;
     }
   }
 } else {
   const repositories = Schema.decodeUnknownSync(Repositories)(response.data);
-  const snapshot = new URL("../src/project-activity.json", import.meta.url);
-  const previous = Schema.decodeUnknownSync(ActivitySnapshot)(
-    JSON.parse(await readFile(snapshot, "utf8")),
-  );
   const activity = PROJECT_DEFINITIONS.map((project) => {
     const index = projects.indexOf(project);
     if (index === -1) {
@@ -92,6 +95,7 @@ if (checkDescriptions) {
     return [
       project.githubUrl,
       {
+        description: repository.description,
         latestCommit: commit ? { committedAt: commit.committedDate } : null,
         latestRelease: release?.publishedAt
           ? { tag: release.tagName, publishedAt: release.publishedAt, url: release.url }
