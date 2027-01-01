@@ -54,6 +54,11 @@ export type Project = ProjectDefinition & ProjectActivity;
 
 export const SOCIAL_LINKS: ReadonlyArray<SiteLink> = [
   {
+    label: "GitHub",
+    url: "https://github.com/osbyrne",
+    kind: "github",
+  },
+  {
     label: "Twitter",
     url: "https://x.com/sobyrneagain",
     kind: "twitter",
@@ -62,11 +67,6 @@ export const SOCIAL_LINKS: ReadonlyArray<SiteLink> = [
     label: "YouTube",
     url: "https://youtube.com/@osbyrne",
     kind: "youtube",
-  },
-  {
-    label: "GitHub",
-    url: "https://github.com/osbyrne",
-    kind: "github",
   },
 ];
 
