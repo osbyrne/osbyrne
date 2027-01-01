@@ -40,7 +40,7 @@ const AppMessage = UiSchema.TaggedEnum({
 
 const LoadPhoto = Command.make("LoadPhoto", {}, () =>
   Effect.tryPromise(async (signal) => {
-    const response = await fetch(`${photoOrigin}/photos.json`, { signal, cache: "no-cache" });
+    const response = await fetch(`${photoOrigin}/photos.json`, { signal });
     if (!response.ok) return undefined;
     const photos = readPhotos(await response.json()).filter(({ key }) =>
       /^[a-z\d][a-z\d_.-]*\.(?:avif|jpe?g|png|webp)$/i.test(key),
@@ -190,6 +190,7 @@ const App = Html.component({
               src: `${photoOrigin}/${encodeURIComponent(model.photo.key)}`,
               alt: model.photo.alt,
               decoding: "async",
+              fetchpriority: "high",
             })
           : undefined,
         sx(h.h1, stylex.props(styles.heading)).children("Oscar Byrne"),

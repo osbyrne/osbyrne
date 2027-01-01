@@ -90,7 +90,13 @@ export const styles = stylex.create({
   homepagePhoto: {
     display: "block",
     maxWidth: "100%",
+    maxHeight: {
+      default: "max(1px, calc(100svh - 160px))",
+      [MOBILE]: "max(1px, calc(100svh - 120px))",
+    },
+    width: "auto",
     height: "auto",
+    objectFit: "contain",
     marginBottom: "24px",
   },
   projectList: {
