@@ -60,6 +60,7 @@
           default = pkgs.mkShell {
             packages = [
               pkgs.bun
+              pkgs.gh
               pkgs.typescript
               pkgs.oxlint
               pkgs.oxfmt

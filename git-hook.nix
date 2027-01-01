@@ -29,5 +29,13 @@ git-hooks.lib.${system}.run {
       files = "\\.(ts|tsx)$|tsconfig\\.json$|package\\.json$|bun\\.lock$";
       pass_filenames = false;
     };
+
+    project-descriptions = {
+      enable = includeNodeModulesHooks;
+      name = "Check project descriptions against GitHub";
+      entry = "${pkgs.bun}/bin/bun run projects:check-descriptions";
+      files = "^(src/projects\\.ts|scripts/project-metadata\\.ts)$";
+      pass_filenames = false;
+    };
   };
 }

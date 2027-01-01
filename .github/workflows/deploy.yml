@@ -3,6 +3,8 @@ name: Deploy website
 on:
   push:
     branches: [trunk]
+  schedule:
+    - cron: "23 4 * * *"
   workflow_dispatch:
 
 permissions:
@@ -34,6 +36,17 @@ jobs:
 
       - name: Install dependencies
         run: bun install --frozen-lockfile
+
+      - name: Refresh project activity
+        env:
+          GH_TOKEN: ${{ secrets.PROJECTS_READ_TOKEN || github.token }}
+          INCLUDE_PRIVATE_PROJECTS: ${{ secrets.PROJECTS_READ_TOKEN != '' }}
+        run: |
+          if [[ "$INCLUDE_PRIVATE_PROJECTS" == "true" ]]; then
+            bun run projects:refresh
+          else
+            bun run projects:refresh --public-only
+          fi
 
       - name: Typecheck
         run: bun run typecheck

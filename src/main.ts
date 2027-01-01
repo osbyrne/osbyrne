@@ -3,17 +3,15 @@ import { Effect, Layer, Schema } from "effect";
 import { UiSchema } from "effect/ui";
 import { BrowserHost, Html } from "effect/ui/html";
 import { renderLinkIcon } from "./icons";
-import { PROJECTS, SOCIAL_LINKS, type Project, type SiteLink } from "./projects";
+import { PROJECTS } from "./project-activity";
+import { SOCIAL_LINKS, type Project, type SiteLink } from "./projects";
 import { styles } from "./styles";
 import { sx } from "./sx";
 
 import "@fontsource-variable/maple-mono";
 
-// Most recently committed project first. `lastCommit` is an ISO timestamp, so
-// string order is chronological; equal timestamps keep the file order (the
-// sort is stable), and a project without a date sorts last.
 const SORTED_PROJECTS = [...PROJECTS].sort((a, b) =>
-  (b.lastCommit ?? "").localeCompare(a.lastCommit ?? ""),
+  (b.latestCommit?.committedAt ?? "").localeCompare(a.latestCommit?.committedAt ?? ""),
 );
 
 const Placement = Schema.Literals(["above", "below"]);
@@ -115,10 +113,10 @@ const renderProjectParagraph = (h: H, model: AppModel, project: Project) => {
   const name = sx(h.span, stylex.props(styles.projectName)).children(linkNode);
 
   const description = sx(h.span, stylex.props(styles.projectDescription)).children(
-    project.description,
+    project.description ?? undefined,
     ...(extraLinks && extraLinks.length > 0
       ? [
-          " ",
+          project.description ? " " : undefined,
           sx(h.span, stylex.props(styles.linkGroup)).children(
             "(",
             ...extraLinks.flatMap((link, index) =>
@@ -131,7 +129,7 @@ const renderProjectParagraph = (h: H, model: AppModel, project: Project) => {
   );
 
   const date = sx(h.span, stylex.props(styles.projectDate)).children(
-    project.lastCommit ? project.lastCommit.slice(0, 10) : undefined,
+    project.latestCommit?.committedAt.slice(0, 10),
   );
   const row = sx(h.p, stylex.props(styles.project)).children(name, description);
   return [date, row];
