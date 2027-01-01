@@ -185,6 +185,13 @@ const App = Html.component({
   view: (h, model) =>
     sx(h.main, stylex.props(styles.page)).children(
       sx(h.article, stylex.props(styles.article)).children(
+        model.photo
+          ? sx(h.img, stylex.props(styles.homepagePhoto)).attrs({
+              src: `${photoOrigin}/${encodeURIComponent(model.photo.key)}`,
+              alt: model.photo.alt,
+              decoding: "async",
+            })
+          : undefined,
         sx(h.h1, stylex.props(styles.heading)).children("Oscar Byrne"),
         sx(h.p, stylex.props(styles.socialList)).children(
           ...SOCIAL_LINKS.map((link) => renderInlineLink(h, link)),
@@ -203,13 +210,6 @@ const App = Html.component({
             .attr("href", "https://osbyrne.raindrop.page/archive-37288524")
             .children("articles & blogposts I enjoyed"),
         ),
-        model.photo
-          ? sx(h.img, stylex.props(styles.homepagePhoto)).attrs({
-              src: `${photoOrigin}/${encodeURIComponent(model.photo.key)}`,
-              alt: model.photo.alt,
-              decoding: "async",
-            })
-          : undefined,
       ),
     ),
 });

@@ -91,7 +91,7 @@ export const styles = stylex.create({
     display: "block",
     maxWidth: "100%",
     height: "auto",
-    marginTop: "24px",
+    marginBottom: "24px",
   },
   projectList: {
     // One grid for the whole table so the header row and every project share
