@@ -165,6 +165,11 @@ const App = Html.component({
           sx(h.span, stylex.props(styles.columnHeader)).children("Project"),
           ...SORTED_PROJECTS.flatMap((project) => renderProjectParagraph(h, model, project)),
         ),
+        sx(h.p, stylex.props(styles.readingList)).children(
+          sx(h.a, stylex.props(styles.link, styles.linkLabel))
+            .attr("href", "https://osbyrne.raindrop.page/archive-37288524")
+            .children("articles & blogposts I enjoyed"),
+        ),
       ),
     ),
 });
