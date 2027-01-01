@@ -167,10 +167,14 @@ const App = Html.component({
         sx(h.p, stylex.props(styles.socialList)).children(
           ...SOCIAL_LINKS.map((link) => renderInlineLink(h, link)),
         ),
+        sx(h.h2, stylex.props(styles.sectionHeading)).children("Projects"),
         sx(h.section, stylex.props(styles.projectList)).children(
           sx(h.span, stylex.props(styles.columnHeader)).children("Last commit"),
           sx(h.span, stylex.props(styles.columnHeader)).children("Project"),
           ...SORTED_PROJECTS.flatMap((project) => renderProjectParagraph(h, model, project)),
+        ),
+        sx(h.h2, stylex.props(styles.sectionHeading, styles.readingHeading)).children(
+          "Things I like",
         ),
         sx(h.p, stylex.props(styles.readingList)).children(
           sx(h.a, stylex.props(styles.link, styles.linkLabel))

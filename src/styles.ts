@@ -75,9 +75,17 @@ export const styles = stylex.create({
     },
     lineHeight: 1.6,
   },
+  sectionHeading: {
+    margin: 0,
+    marginBottom: "10px",
+    fontSize: "22px",
+    lineHeight: 1.25,
+  },
+  readingHeading: {
+    marginTop: "24px",
+  },
   readingList: {
     margin: 0,
-    marginTop: "24px",
   },
   projectList: {
     // One grid for the whole table so the header row and every project share
