@@ -1,8 +1,9 @@
 import * as stylex from "@stylexjs/stylex";
 import { Effect, Layer, Schema } from "effect";
-import { UiSchema } from "effect/ui";
+import { Command, Component, UiSchema } from "effect/ui";
 import { BrowserHost, Html } from "effect/ui/html";
 import { renderLinkIcon } from "./icons";
+import { PHOTO_HOST } from "./photo-host";
 import { PROJECTS } from "./project-activity";
 import { SOCIAL_LINKS, type Project, type SiteLink } from "./projects";
 import { styles } from "./styles";
@@ -15,10 +16,14 @@ const SORTED_PROJECTS = [...PROJECTS].sort((a, b) =>
 );
 
 const Placement = Schema.Literals(["above", "below"]);
+const Photo = Schema.Struct({ key: Schema.String, alt: Schema.String });
+const readPhotos = Schema.decodeUnknownSync(Schema.Array(Photo));
+const photoOrigin = `https://${PHOTO_HOST}`;
 
 const AppModel = Schema.Struct({
   hoveredProjectId: Schema.NullOr(Schema.String),
   previewPlacement: Placement,
+  photo: Schema.NullOr(Photo),
 });
 type AppModel = Schema.Schema.Type<typeof AppModel>;
 
@@ -30,7 +35,24 @@ const AppMessage = UiSchema.TaggedEnum({
   HidePreview: {
     projectId: Schema.String,
   },
+  ShowPhoto: { photo: Photo },
 });
+
+const LoadPhoto = Command.make("LoadPhoto", {}, () =>
+  Effect.tryPromise(async (signal) => {
+    const response = await fetch(`${photoOrigin}/photos.json`, { signal, cache: "no-cache" });
+    if (!response.ok) return undefined;
+    const photos = readPhotos(await response.json()).filter(({ key }) =>
+      /^[a-z\d][a-z\d_.-]*\.(?:avif|jpe?g|png|webp)$/i.test(key),
+    );
+    return photos[Math.floor(Math.random() * photos.length)];
+  }).pipe(
+    Effect.match({
+      onSuccess: (photo) => (photo ? AppMessage.ShowPhoto({ photo }) : Component.noop),
+      onFailure: () => Component.noop,
+    }),
+  ),
+);
 
 type H = Html.Tags<Schema.Schema.Type<typeof AppMessage>>;
 
@@ -147,18 +169,18 @@ const App = Html.component({
   model: AppModel,
   message: AppMessage,
 }).make({
-  init: (): AppModel => ({
-    hoveredProjectId: null,
-    previewPlacement: "above",
-  }),
+  init: ($) =>
+    $.set({ hoveredProjectId: null, previewPlacement: "above", photo: null }).run(LoadPhoto.make()),
   update: {
     ShowPreview: ($, { projectId, placement }) =>
       $.set({
+        ...$.model,
         hoveredProjectId: projectId,
         previewPlacement: placement,
       }),
     HidePreview: ($, { projectId }) =>
       $.model.hoveredProjectId === projectId ? $.set({ ...$.model, hoveredProjectId: null }) : $,
+    ShowPhoto: ($, { photo }) => $.set({ ...$.model, photo }),
   },
   view: (h, model) =>
     sx(h.main, stylex.props(styles.page)).children(
@@ -181,6 +203,13 @@ const App = Html.component({
             .attr("href", "https://osbyrne.raindrop.page/archive-37288524")
             .children("articles & blogposts I enjoyed"),
         ),
+        model.photo
+          ? sx(h.img, stylex.props(styles.homepagePhoto)).attrs({
+              src: `${photoOrigin}/${encodeURIComponent(model.photo.key)}`,
+              alt: model.photo.alt,
+              decoding: "async",
+            })
+          : undefined,
       ),
     ),
 });

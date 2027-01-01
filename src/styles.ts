@@ -87,6 +87,12 @@ export const styles = stylex.create({
   readingList: {
     margin: 0,
   },
+  homepagePhoto: {
+    display: "block",
+    maxWidth: "100%",
+    height: "auto",
+    marginTop: "24px",
+  },
   projectList: {
     // One grid for the whole table so the header row and every project share
     // the same column edges: "Last commit" over the dates, "Project" over the
