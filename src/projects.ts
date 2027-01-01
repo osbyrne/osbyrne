@@ -149,6 +149,5 @@ export const PROJECT_DEFINITIONS: ReadonlyArray<ProjectDefinition> = [
     kind: "website",
     previewImage: "https://pixelpipes.osbyrne.workers.dev/og-image.png",
     githubUrl: "https://github.com/osbyrne/pixelpipes",
-    privateRepository: true,
   },
 ];
