@@ -60,7 +60,7 @@ export const SOCIAL_LINKS: ReadonlyArray<SiteLink> = [
   },
   {
     label: "Twitter",
-    url: "https://x.com/sobyrneagain",
+    url: "https://x.com/osbyrneagain",
     kind: "twitter",
   },
   {
@@ -82,9 +82,9 @@ export const PROJECT_DEFINITIONS: ReadonlyArray<ProjectDefinition> = [
   {
     id: "macup",
     name: "Macup",
-    url: "https://osbyrne.me/macup/",
+    url: "https://macup.osbyrne.me/",
     kind: "website",
-    previewImage: "/macup/og-image.jpg",
+    previewImage: "https://macup.osbyrne.me/og-image.jpg",
     githubUrl: "https://github.com/osbyrne/MacUp",
   },
   {
